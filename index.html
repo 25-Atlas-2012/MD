@@ -492,18 +492,20 @@
 
     <script>
         // ============================================================
-        // 🧪 TEST FLAGS — ALL SET TO FALSE TO LOCK FOR DECEMBER
+        // 🧪 TEST FLAGS — ALL OPEN FOR TESTING RIGHT NOW
         // ============================================================
-        const TEST_DAY_1_OPEN = false;
-        const TEST_DAY_2_OPEN = false; 
-        const TEST_DAY_3_OPEN = false; 
-        const TEST_DAY_4_OPEN = false; 
+        const TEST_DAY_1_OPEN = true;
+        const TEST_DAY_2_OPEN = true; 
+        const TEST_DAY_3_OPEN = true; 
+        const TEST_DAY_4_OPEN = true; 
+        const TEST_DAY_5_OPEN = true; 
 
         // ============ EXTERNAL LINKS FOR DAYS ============
         const DAY_LINKS = {
             2: "https://25-atlas-2012.github.io/8-b/",
             3: "https://25-atlas-2012.github.io/--/",
-            4: "https://25-atlas-2012.github.io/-/"
+            4: "https://25-atlas-2012.github.io/-/",
+            5: "https://25-atlas-2012.github.io/Desk-143/"
         };
 
         // ============ COUNTDOWN ============
@@ -555,6 +557,7 @@
             if (TEST_DAY_2_OPEN && day === 2) return true;
             if (TEST_DAY_3_OPEN && day === 3) return true;
             if (TEST_DAY_4_OPEN && day === 4) return true;
+            if (TEST_DAY_5_OPEN && day === 5) return true;
             return new Date() >= getUnlockDate(day);
         }
         
@@ -624,7 +627,7 @@
                 return;
             }
 
-            // Days 2, 3, 4 open external links
+            // Days 2, 3, 4, 5 open external links
             if (DAY_LINKS[day]) {
                 markOpened(day);
                 updateProgress();
