@@ -492,20 +492,22 @@
 
     <script>
         // ============================================================
-        // 🧪 TEST FLAGS — ALL OPEN FOR TESTING RIGHT NOW
+        // 🧪 TEST FLAGS — ALL OPEN FOR TESTING
         // ============================================================
         const TEST_DAY_1_OPEN = true;
         const TEST_DAY_2_OPEN = true; 
         const TEST_DAY_3_OPEN = true; 
         const TEST_DAY_4_OPEN = true; 
-        const TEST_DAY_5_OPEN = true; 
+        const TEST_DAY_5_OPEN = true;
+        const TEST_DAY_6_OPEN = true;
 
         // ============ EXTERNAL LINKS FOR DAYS ============
         const DAY_LINKS = {
             2: "https://25-atlas-2012.github.io/8-b/",
             3: "https://25-atlas-2012.github.io/--/",
             4: "https://25-atlas-2012.github.io/-/",
-            5: "https://25-atlas-2012.github.io/Desk-143/"
+            5: "https://25-atlas-2012.github.io/Desk-143/",
+            6: "https://25-atlas-2012.github.io/Our-little-language/"
         };
 
         // ============ COUNTDOWN ============
@@ -558,6 +560,7 @@
             if (TEST_DAY_3_OPEN && day === 3) return true;
             if (TEST_DAY_4_OPEN && day === 4) return true;
             if (TEST_DAY_5_OPEN && day === 5) return true;
+            if (TEST_DAY_6_OPEN && day === 6) return true;
             return new Date() >= getUnlockDate(day);
         }
         
@@ -627,7 +630,7 @@
                 return;
             }
 
-            // Days 2, 3, 4, 5 open external links
+            // Days 2, 3, 4, 5, 6 open external links
             if (DAY_LINKS[day]) {
                 markOpened(day);
                 updateProgress();
