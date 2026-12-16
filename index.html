@@ -223,7 +223,6 @@
             0%, 100% { box-shadow: 0 0 0 0 rgba(192,57,43,0.5); }
             50% { box-shadow: 0 0 0 15px rgba(192,57,43,0); }
         }
-        
         /* DAY PANELS (Only used for Day 1 now) */
         .day-panel {
             display: none;
@@ -453,8 +452,7 @@
 
         </div>
     </section>
-    
-    <!-- PHOTOS BUTTON -->
+<!-- PHOTOS BUTTON -->
     <div style="text-align: center; padding: 60px 20px 20px; background: linear-gradient(to right, #ffefba, #ffffff);">
         <h2 style="color: var(--primary); margin-bottom: 20px; font-size: 2rem; font-family: 'Georgia', serif;">Want to see our memories? 📸</h2>
         <a href="https://25-atlas-2012.github.io/Our-photos/" style="
@@ -512,6 +510,7 @@
         const TEST_DAY_14_OPEN = false;
         const TEST_DAY_15_OPEN = false;
         const TEST_DAY_16_OPEN = false;
+        const TEST_DAY_17_OPEN = false;
 
         // ============ EXTERNAL LINKS FOR DAYS ============
         const DAY_LINKS = {
@@ -529,7 +528,8 @@
             13: "https://25-atlas-2012.github.io/Frooti-And-The-Ferris-Wheel/",
             14: "https://25-atlas-2012.github.io/---/",
             15: "https://25-atlas-2012.github.io/7-Months-/",
-            16: "https://25-atlas-2012.github.io/143/"
+            16: "https://25-atlas-2012.github.io/143/",
+            17: "https://25-atlas-2012.github.io/Ms-143/"
         };
 
         // ============ COUNTDOWN ============
@@ -593,6 +593,7 @@
             if (TEST_DAY_14_OPEN && day === 14) return true;
             if (TEST_DAY_15_OPEN && day === 15) return true;
             if (TEST_DAY_16_OPEN && day === 16) return true;
+            if (TEST_DAY_17_OPEN && day === 17) return true;
             return new Date() >= getUnlockDate(day);
         }
         
@@ -662,7 +663,7 @@
                 return;
             }
 
-            // Days 2 to 16 open external links
+            // Days 2 to 17 open external links
             if (DAY_LINKS[day]) {
                 markOpened(day);
                 updateProgress();
@@ -686,7 +687,6 @@
                 setTimeout(function() { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
             }
         }
-        
         function closeAllPanels() {
             document.querySelectorAll('.day-panel').forEach(function(p) { p.classList.remove('active'); });
         }
