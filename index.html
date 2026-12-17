@@ -511,6 +511,7 @@
         const TEST_DAY_15_OPEN = false;
         const TEST_DAY_16_OPEN = false;
         const TEST_DAY_17_OPEN = false;
+        const TEST_DAY_18_OPEN = false;
 
         // ============ EXTERNAL LINKS FOR DAYS ============
         const DAY_LINKS = {
@@ -529,7 +530,8 @@
             14: "https://25-atlas-2012.github.io/---/",
             15: "https://25-atlas-2012.github.io/7-Months-/",
             16: "https://25-atlas-2012.github.io/143/",
-            17: "https://25-atlas-2012.github.io/Ms-143/"
+            17: "https://25-atlas-2012.github.io/Ms-143/",
+            18: "https://25-atlas-2012.github.io/143-FM/"
         };
 
         // ============ COUNTDOWN ============
@@ -594,6 +596,7 @@
             if (TEST_DAY_15_OPEN && day === 15) return true;
             if (TEST_DAY_16_OPEN && day === 16) return true;
             if (TEST_DAY_17_OPEN && day === 17) return true;
+            if (TEST_DAY_18_OPEN && day === 18) return true;
             return new Date() >= getUnlockDate(day);
         }
         
@@ -663,7 +666,7 @@
                 return;
             }
 
-            // Days 2 to 17 open external links
+            // Days 2 to 18 open external links
             if (DAY_LINKS[day]) {
                 markOpened(day);
                 updateProgress();
