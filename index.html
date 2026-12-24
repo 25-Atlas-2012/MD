@@ -23,10 +23,7 @@
             color: var(--dark);
             line-height: 1.6;
             overflow-x: hidden;
-            transition: background 1.2s ease;
-        }
-        body.celebrate {
-            background: linear-gradient(135deg, #fff5e6 0%, #ffe9c4 50%, #fff8e1 100%);
+            transition: background 0.8s ease;
         }
         
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
@@ -39,30 +36,12 @@
             padding: 80px 20px;
             position: relative;
             overflow: hidden;
-            transition: background 1.2s ease;
-        }
-        body.celebrate header {
-            background: linear-gradient(135deg, #d4a83a 0%, #ffcc66 30%, #ff6b8b 65%, #c0392b 100%);
-            background-size: 200% 200%;
-            animation: celebrateShift 12s ease-in-out infinite;
-        }
-        @keyframes celebrateShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+            transition: background 0.8s ease;
         }
         .header-content h1 {
             font-size: 3.5rem;
             margin-bottom: 10px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            transition: text-shadow 1s ease;
-        }
-        body.celebrate .header-content h1 {
-            text-shadow: 0 0 20px rgba(255,255,255,0.9), 0 0 40px rgba(255,204,102,0.7), 2px 2px 4px rgba(0,0,0,0.3);
-            animation: titleGlow 2.4s ease-in-out infinite alternate;
-        }
-        @keyframes titleGlow {
-            from { text-shadow: 0 0 20px rgba(255,255,255,0.9), 0 0 40px rgba(255,204,102,0.7), 2px 2px 4px rgba(0,0,0,0.3); }
-            to   { text-shadow: 0 0 30px rgba(255,255,255,1),   0 0 70px rgba(255,204,102,0.95), 2px 2px 4px rgba(0,0,0,0.3); }
         }
         .header-content p { font-size: 1.5rem; margin-bottom: 20px; }
         .birthday-date {
@@ -101,42 +80,15 @@
         .balloon:nth-child(3) { background: #ffcc00; left: 50%; animation-delay: 8s; }
         .balloon:nth-child(4) { background: #00cec9; left: 70%; animation-delay: 12s; }
         .balloon:nth-child(5) { background: #fd79a8; left: 90%; animation-delay: 16s; }
-        .balloon:nth-child(6) { background: #ffcc00; left: 20%; animation-delay: 2s; display: none; }
-        .balloon:nth-child(7) { background: #ff6b8b; left: 45%; animation-delay: 6s; display: none; }
-        .balloon:nth-child(8) { background: #00cec9; left: 65%; animation-delay: 10s; display: none; }
-        .balloon:nth-child(9) { background: #6a11cb; left: 85%; animation-delay: 14s; display: none; }
-        .balloon:nth-child(10){ background: #fd79a8; left: 5%;  animation-delay: 18s; display: none; }
-        body.celebrate .balloon:nth-child(n+6) { display: block; }
+        .balloon:nth-child(6), .balloon:nth-child(7), .balloon:nth-child(8), .balloon:nth-child(9), .balloon:nth-child(10) { display: none; }
+        .balloon:nth-child(6) { background: #ff9f43; left: 15%; animation-delay: 2s; }
+        .balloon:nth-child(7) { background: #a29bfe; left: 40%; animation-delay: 6s; }
+        .balloon:nth-child(8) { background: #ffd93d; left: 60%; animation-delay: 10s; }
+        .balloon:nth-child(9) { background: #6bcf7f; left: 80%; animation-delay: 14s; }
+        .balloon:nth-child(10) { background: #ff8fab; left: 95%; animation-delay: 18s; }
         @keyframes floatUp {
             0% { transform: translateY(0) rotate(0deg); bottom: -100px; }
             100% { transform: translateY(-100vh) rotate(20deg); bottom: 100vh; }
-        }
-        
-        /* SPARKLES (celebration only) */
-        .sparkles {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 4;
-            display: none;
-            overflow: hidden;
-        }
-        body.celebrate .sparkles { display: block; }
-        .sparkles i {
-            position: absolute;
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #fff8d4 0%, #ffcc66 60%, transparent 100%);
-            box-shadow: 0 0 8px #ffcc66;
-            opacity: 0;
-            bottom: -10px;
-            animation: sparkleUp linear infinite;
-        }
-        @keyframes sparkleUp {
-            0%   { transform: translateY(0) scale(0.6); opacity: 0; }
-            15%  { opacity: 1; }
-            90%  { opacity: 0.9; }
-            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
         }
         
         /* COUNTDOWN */
@@ -148,11 +100,6 @@
             border-radius: 15px;
             box-shadow: var(--shadow);
             max-width: 800px;
-            transition: background 1s ease;
-        }
-        body.celebrate .countdown-section {
-            background: linear-gradient(135deg, #fffdf5 0%, #fff0cc 100%);
-            box-shadow: 0 0 0 2px #ffcc66, 0 0 30px rgba(255,204,102,0.5), 0 5px 15px rgba(0,0,0,0.1);
         }
         .countdown-section h2 { color: var(--primary); margin-bottom: 30px; font-size: 2.2rem; }
         .countdown-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
@@ -163,11 +110,6 @@
             border-radius: 10px;
             min-width: 120px;
             box-shadow: var(--shadow);
-            transition: background 1s ease;
-        }
-        body.celebrate .countdown-item {
-            background: linear-gradient(to bottom right, #d4a83a, #ffcc66);
-            box-shadow: 0 0 20px rgba(255,204,102,0.7);
         }
         .countdown-number { font-size: 2.8rem; font-weight: bold; display: block; }
         .countdown-label { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
@@ -176,10 +118,7 @@
         .advent-section {
             padding: 80px 20px;
             background: linear-gradient(135deg, #fff5f7 0%, #ffe6ec 50%, #f0fff4 100%);
-            transition: background 1.2s ease;
-        }
-        body.celebrate .advent-section {
-            background: linear-gradient(135deg, #fff8e1 0%, #ffe9c4 50%, #fff5e6 100%);
+            transition: background 0.8s ease;
         }
         .advent-header { text-align: center; margin-bottom: 50px; }
         .advent-header h2 {
@@ -205,9 +144,6 @@
             width: 0%;
             transition: width 0.6s ease;
         }
-        body.celebrate .advent-progress-bar {
-            background: linear-gradient(to right, #c9a24a, #ffcc66, #ff6b8b);
-        }
         .advent-progress-label {
             font-size: 0.9rem;
             color: #666;
@@ -229,11 +165,6 @@
             padding-bottom: 12px;
             border-bottom: 2px dashed rgba(192,57,43,0.3);
         }
-        body.celebrate .chapter-title {
-            color: #a07018;
-            border-bottom-color: rgba(255,204,102,0.6);
-            text-shadow: 0 0 12px rgba(255,204,102,0.4);
-        }
         
         /* GRID — centered */
         .advent-grid {
@@ -254,15 +185,11 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.6s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.4s ease;
             background: linear-gradient(135deg, #fff 0%, #f8e8ee 100%);
             border: 3px solid #f0d0da;
             text-decoration: none;
             color: inherit;
-        }
-        body.celebrate .advent-door {
-            border-color: #ffcc66;
-            box-shadow: 0 0 0 1px rgba(255,204,102,0.4), 0 0 14px rgba(255,204,102,0.35);
         }
         .advent-door:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
         .advent-door .door-number {
@@ -301,18 +228,136 @@
             border-color: var(--christmas-red);
             animation: todayPulse 2s ease-in-out infinite;
         }
-        body.celebrate .advent-door.today {
-            border-color: #ffcc66;
-            background: linear-gradient(135deg, #fffbe6 0%, #ffe9a8 100%);
-            animation: todayPulseCeleb 1.6s ease-in-out infinite;
-        }
         @keyframes todayPulse {
             0%, 100% { box-shadow: 0 0 0 0 rgba(192,57,43,0.5); }
             50% { box-shadow: 0 0 0 15px rgba(192,57,43,0); }
         }
-        @keyframes todayPulseCeleb {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(255,204,102,0.7), 0 0 20px rgba(255,204,102,0.6); }
-            50% { box-shadow: 0 0 0 18px rgba(255,204,102,0), 0 0 40px rgba(255,204,102,0.9); }
+        
+        /* EVE — mid-full decor, Dec 24 */
+        body.eve {
+            background: linear-gradient(135deg, #fff4e6 0%, #f5d8c0 50%, #eef5e8 100%);
+        }
+        body.eve header {
+            background: linear-gradient(120deg, var(--secondary) 0%, var(--primary) 55%, #ffb347 100%);
+            background-size: 200% 200%;
+            animation: eveGradient 8s ease infinite;
+        }
+        @keyframes eveGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        body.eve .advent-section {
+            background: linear-gradient(135deg, #fff8ec 0%, #ffe8d4 50%, #f2fae8 100%);
+        }
+        body.eve .advent-door:not(.locked) {
+            border-color: #e6b84d;
+            box-shadow: 0 0 12px rgba(230, 184, 77, 0.4);
+        }
+        body.eve .advent-door:not(.locked):hover {
+            box-shadow: 0 15px 30px rgba(230, 184, 77, 0.5);
+        }
+        body.eve .advent-door.locked {
+            border-color: #d4b88a;
+            background: linear-gradient(135deg, #f5ecd8 0%, #e8dcc0 100%);
+        }
+        
+        /* CELEBRATE — full Dec 25 */
+        body.celebrate {
+            background: linear-gradient(135deg, #fff0e6 0%, #ffd9e0 50%, #fff5cc 100%);
+        }
+        body.celebrate header {
+            background: linear-gradient(120deg, #ff6b8b 0%, #ffcc00 50%, #6a11cb 100%);
+            background-size: 200% 200%;
+            animation: celebrateGradient 4s ease infinite;
+        }
+        @keyframes celebrateGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        body.celebrate .header-content h1 {
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.8), 0 0 40px rgba(255, 107, 139, 0.6), 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        body.celebrate .advent-section {
+            background: linear-gradient(135deg, #fff5e1 0%, #ffe6ec 50%, #fffbe0 100%);
+        }
+        body.celebrate .advent-door {
+            border-color: #e6b84d;
+            box-shadow: 0 0 15px rgba(230, 184, 77, 0.5);
+        }
+        body.celebrate .advent-door.today {
+            border-color: #ffcc00;
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.9);
+        }
+        body.celebrate .advent-door .door-number {
+            color: #d4941a;
+        }
+        body.celebrate .countdown-section h2 {
+            color: #d4941a;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+        body.celebrate .countdown-item {
+            background: linear-gradient(to bottom right, #ffcc00, #ff6b8b);
+        }
+        body.celebrate .balloon:nth-child(6),
+        body.celebrate .balloon:nth-child(7),
+        body.celebrate .balloon:nth-child(8),
+        body.celebrate .balloon:nth-child(9),
+        body.celebrate .balloon:nth-child(10) { display: block; }
+        
+        /* Star sparkles (celebrate only) */
+        .sparkles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+            display: none;
+        }
+        body.celebrate .sparkles { display: block; }
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff8d0 0%, #ffcc00 60%, transparent 100%);
+            box-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00;
+            animation: sparkleUp linear infinite;
+        }
+        @keyframes sparkleUp {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-110vh) scale(0.4); opacity: 0; }
+        }
+        
+        /* Banner */
+        .celebrate-banner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background: linear-gradient(135deg, #ffcc00 0%, #ff6b8b 50%, #6a11cb 100%);
+            color: white;
+            font-family: 'Georgia', serif;
+            font-size: 3rem;
+            font-weight: bold;
+            padding: 30px 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 204, 0, 0.6), 0 0 100px rgba(255, 107, 139, 0.5);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            white-space: nowrap;
+        }
+        .celebrate-banner.show {
+            animation: bannerPop 4s ease forwards;
+        }
+        @keyframes bannerPop {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+            15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            25% { transform: translate(-50%, -50%) scale(1); }
+            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
         }
         
         /* DAY PANELS (Only used for Day 1 now) */
@@ -376,10 +421,6 @@
             color: white;
             text-align: center;
             padding: 40px 20px;
-            transition: background 1.2s ease;
-        }
-        body.celebrate footer {
-            background: linear-gradient(to right, #c9a24a, #ffcc66, #ff6b8b);
         }
         .footer-note { font-size: 1.1rem; opacity: 0.95; }
 
@@ -403,39 +444,6 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
         
-        /* CELEBRATION BANNER */
-        #celebrateBanner {
-            display: none;
-            position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) scale(0.6);
-            z-index: 9998;
-            pointer-events: none;
-            font-family: 'Georgia', serif;
-            font-size: clamp(2.4rem, 8vw, 5rem);
-            font-weight: bold;
-            letter-spacing: 0.06em;
-            text-align: center;
-            color: #fff;
-            text-shadow:
-                0 0 20px #ffcc66,
-                0 0 40px #ff6b8b,
-                0 0 80px #c0392b,
-                2px 2px 6px rgba(0,0,0,0.5);
-            opacity: 0;
-        }
-        body.celebrate #celebrateBanner {
-            display: block;
-            animation: bannerBurst 4s ease-out forwards;
-        }
-        @keyframes bannerBurst {
-            0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
-            15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
-            30%  { transform: translate(-50%, -50%) scale(1); }
-            85%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.05); }
-        }
-        
         /* RESPONSIVE */
         @media (max-width: 768px) {
             .header-content h1 { font-size: 2.5rem; }
@@ -450,15 +458,11 @@
             .chapter-title { font-size: 1.4rem; }
             .day-panel-header h3 { font-size: 1.6rem; }
             .day-panel-body { padding: 25px 20px; font-size: 1rem; }
+            .celebrate-banner { font-size: 1.8rem; padding: 20px 30px; }
         }
     </style>
 </head>
 <body>
-    <!-- SPARKLES (celebration only) -->
-    <div class="sparkles" id="sparkles"></div>
-    <!-- CELEBRATION BANNER (celebration only) -->
-    <div id="celebrateBanner">Happy Birthday, Md ❤️</div>
-    
     <!-- HEADER -->
     <header>
         <div class="floating-balloons">
@@ -474,7 +478,7 @@
             <div class="balloon"></div>
         </div>
         <div class="container header-content">
-            <h1>Happy Birthday Md ❤️!</h1>
+            <h1 id="headerTitle">Happy Birthday Md ❤️!</h1>
             <p>Celebrating the amazing person you are</p>
             <div class="birthday-date">
                 <i class="fas fa-birthday-cake"></i> December 25, 2026 <i class="fas fa-birthday-cake"></i>
@@ -627,6 +631,10 @@
         </div>
     </footer>
 
+    <!-- Confetti container + banner + sparkles -->
+    <div class="celebrate-banner" id="celebrateBanner">Happy Birthday, Md ❤️</div>
+    <div class="sparkles" id="sparkles"></div>
+
     <script>
         // ============================================================
         // 🔒 TEST FLAGS — LOCKED TO REAL DATES
@@ -653,7 +661,7 @@
         const TEST_DAY_18_OPEN = false;
         const TEST_DAY_19_OPEN = false;
         const TEST_DAY_20_OPEN = false;
-        const TEST_21_OPEN = false;
+        const TEST_DAY_21_OPEN = false;
         const TEST_DAY_22_OPEN = false;
         const TEST_DAY_23_OPEN = false;
         const TEST_DAY_24_OPEN = false;
@@ -687,25 +695,8 @@
             25: "https://25-atlas-2012.github.io/Birthday-Finale/"
         };
 
-        // ============ CELEBRATION GATE ============
-        // Returns true only when the device's LOCAL time is inside Dec 25.
-        function isCelebrationDay() {
-            const now = new Date();
-            const y = now.getFullYear();
-            const start = new Date(y, 11, 25, 0, 0, 0, 0);
-            const end   = new Date(y, 11, 26, 0, 0, 0, 0);
-            return now >= start && now < end;
-        }
-
         // ============ COUNTDOWN ============
         function updateCountdown() {
-            if (isCelebrationDay()) {
-                const titleEl = document.getElementById('countdownTitle');
-                if (titleEl && titleEl.textContent !== "It's Here! 🎂") {
-                    titleEl.textContent = "It's Here! 🎂";
-                }
-                return;
-            }
             const now = new Date();
             let year = now.getFullYear();
             let birthday = new Date(year + '-12-25T00:00:00').getTime();
@@ -732,74 +723,6 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // ============ CELEBRATION MODE ============
-        function confettiBurst() {
-            const colors = ['#ffcc66', '#ff6b8b', '#fff8d4', '#ffd23f', '#c0392b', '#fd79a8', '#d4a83a'];
-            for (let i = 0; i < 140; i++) {
-                const conf = document.createElement('div');
-                conf.style.position = 'fixed';
-                conf.style.width = (6 + Math.random() * 8) + 'px';
-                conf.style.height = (8 + Math.random() * 10) + 'px';
-                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                conf.style.borderRadius = Math.random() < 0.3 ? '50%' : '2px';
-                conf.style.left = Math.random() * 100 + 'vw';
-                conf.style.top = '-20px';
-                conf.style.zIndex = '9999';
-                conf.style.pointerEvents = 'none';
-                conf.style.opacity = '0.95';
-                document.body.appendChild(conf);
-                const dur = 3500 + Math.random() * 3000;
-                const drift = (Math.random() - 0.5) * 200;
-                const anim = conf.animate([
-                    { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-                    { transform: 'translate(' + drift + 'px,' + (window.innerHeight + 60) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)', opacity: 0.9 }
-                ], { duration: dur, easing: 'cubic-bezier(0.3, 0.6, 0.5, 1)' });
-                anim.onfinish = () => conf.remove();
-            }
-        }
-
-        function spawnSparkles() {
-            const box = document.getElementById('sparkles');
-            if (!box) return;
-            for (let i = 0; i < 28; i++) {
-                const s = document.createElement('i');
-                s.style.left = Math.random() * 100 + 'vw';
-                const size = 4 + Math.random() * 6;
-                s.style.width = size + 'px';
-                s.style.height = size + 'px';
-                s.style.animationDuration = (7 + Math.random() * 8) + 's';
-                s.style.animationDelay = (Math.random() * 10) + 's';
-                box.appendChild(s);
-            }
-        }
-
-        function enterCelebrationMode() {
-            if (document.body.classList.contains('celebrate')) return;
-            document.body.classList.add('celebrate');
-            // Confetti burst once
-            confettiBurst();
-            // Sparkles layer
-            spawnSparkles();
-            // Fill in the countdown boxes with hearts/star so they don't show leftover numbers
-            ['days','hours','minutes','seconds'].forEach(function(id){
-                const el = document.getElementById(id);
-                if (el) el.textContent = '★';
-            });
-            // Change labels to something warm
-            document.querySelectorAll('.countdown-label').forEach(function(el){
-                el.textContent = 'Love';
-            });
-        }
-
-        // Check right now
-        if (isCelebrationDay()) {
-            enterCelebrationMode();
-        }
-        // Check every 5 seconds — if it flips to Dec 25 while she's on the page, celebrate live
-        setInterval(function(){
-            if (isCelebrationDay()) enterCelebrationMode();
-        }, 5000);
-
         // ============ ADVENT CALENDAR ============
         const TOTAL_DAYS = 25;
         
@@ -814,6 +737,16 @@
         
         function getUnlockDate(day) {
             return new Date(ADVENT_YEAR + '-12-' + String(day).padStart(2,'0') + 'T00:00:00');
+        }
+        
+        function isBirthdayYet() {
+            const now = new Date();
+            return now.getMonth() === 11 && now.getDate() === 25;
+        }
+        
+        function isEve() {
+            const now = new Date();
+            return now.getMonth() === 11 && now.getDate() === 24;
         }
         
         function isUnlocked(day) {
@@ -837,11 +770,14 @@
             if (TEST_DAY_18_OPEN && day === 18) return true;
             if (TEST_DAY_19_OPEN && day === 19) return true;
             if (TEST_DAY_20_OPEN && day === 20) return true;
-            if (TEST_21_OPEN && day === 21) return true;
+            if (TEST_DAY_21_OPEN && day === 21) return true;
             if (TEST_DAY_22_OPEN && day === 22) return true;
             if (TEST_DAY_23_OPEN && day === 23) return true;
             if (TEST_DAY_24_OPEN && day === 24) return true;
             if (TEST_DAY_25_OPEN && day === 25) return true;
+            // Day 25 door is CLICKABLE from Dec 24 onward (so she can open the gated caption screen),
+            // but the "opened" flag / progress bar only counts after local Dec 25 00:00.
+            if (day === 25 && isEve()) return true;
             return new Date() >= getUnlockDate(day);
         }
         
@@ -868,18 +804,19 @@
             const unlocked = isUnlocked(d);
             const opened = isOpened(d);
             const today = new Date().toDateString() === getUnlockDate(d).toDateString();
+            const isDay25OnEve = d === 25 && isEve() && !isBirthdayYet();
             
             if (!unlocked) door.classList.add('locked');
-            else if (opened) door.classList.add('opened');
+            else if (opened && !isDay25OnEve) door.classList.add('opened');
             if (today && unlocked) door.classList.add('today');
             
             let icon, label;
             if (!unlocked) { icon = '<i class="fas fa-lock"></i>'; label = 'Locked'; }
+            else if (isDay25OnEve) { icon = '<i class="fas fa-gift"></i>'; label = 'Open me!'; }
             else if (opened) { icon = '<i class="fas fa-heart"></i>'; label = 'Opened'; }
             else { icon = '<i class="fas fa-gift"></i>'; label = 'Open me!'; }
             
-            // Day 25 gets a special sparkle icon on celebration day
-            if (d === 25 && isCelebrationDay()) {
+            if (d === 25 && isBirthdayYet() && unlocked) {
                 icon = '<i class="fas fa-star"></i>';
                 label = 'Today!';
             }
@@ -919,6 +856,12 @@
 
             // Days 2 to 25 open external links
             if (DAY_LINKS[day]) {
+                // Day 25: don't mark as opened until local Dec 25 00:00
+                if (day === 25 && !isBirthdayYet()) {
+                    // Navigate to the gated page — the page itself handles the gate
+                    window.location.href = DAY_LINKS[day];
+                    return;
+                }
                 markOpened(day);
                 updateProgress();
                 buildAdventGrid();
@@ -954,42 +897,115 @@
         function updateProgress() {
             let openedCount = 0;
             for (let d = 1; d <= TOTAL_DAYS; d++) {
-                if (isOpened(d) && isUnlocked(d)) openedCount++;
+                // Day 25 only counts as opened when it's actually her birthday
+                if (d === 25) {
+                    if (isOpened(25) && isBirthdayYet()) openedCount++;
+                } else {
+                    if (isOpened(d) && isUnlocked(d)) openedCount++;
+                }
             }
             const pct = (openedCount / TOTAL_DAYS) * 100;
             document.getElementById('adventProgressBar').style.width = pct + '%';
             document.getElementById('adventProgressLabel').textContent = openedCount + ' of ' + TOTAL_DAYS + ' opened';
         }
         
-        buildAdventGrid();
-        updateProgress();
-        setInterval(function() { buildAdventGrid(); updateProgress(); }, 60000);
-
+        // ============ EVE / CELEBRATE THEME ============
+        function updateTheme() {
+            const now = new Date();
+            const isDec24 = now.getMonth() === 11 && now.getDate() === 24;
+            const isDec25 = now.getMonth() === 11 && now.getDate() === 25;
+            
+            document.body.classList.toggle('eve', isDec24);
+            document.body.classList.toggle('celebrate', isDec25);
+            
+            const headerTitle = document.getElementById('headerTitle');
+            const countdownTitle = document.getElementById('countdownTitle');
+            const countdownLabels = document.querySelectorAll('.countdown-label');
+            
+            if (isDec25) {
+                headerTitle.textContent = 'Happy Birthday Md ❤️!';
+                countdownTitle.textContent = "It's Here! 🎂";
+                countdownLabels.forEach(function(el) {
+                    el.textContent = '★';
+                });
+                // Day 25 "Today!" label handled in buildDoor
+                // Sparkles
+                if (!document.getElementById('sparkles').dataset.started) {
+                    startSparkles();
+                    document.getElementById('sparkles').dataset.started = '1';
+                }
+                // Confetti once
+                if (!window._confettiFired) {
+                    window._confettiFired = true;
+                    fireConfetti(140);
+                }
+                // Banner
+                if (!window._bannerFired) {
+                    window._bannerFired = true;
+                    const banner = document.getElementById('celebrateBanner');
+                    banner.classList.add('show');
+                    setTimeout(() => banner.classList.remove('show'), 4200);
+                }
+            } else if (isDec24) {
+                headerTitle.textContent = 'Happy Birthday Md ❤️!';
+                countdownTitle.textContent = 'One More Sleep!';
+                countdownLabels.forEach(function(el) {
+                    el.textContent = '★';
+                });
+            } else {
+                headerTitle.textContent = 'Happy Birthday Md ❤️!';
+                countdownTitle.textContent = 'Counting Down to the Big Day!';
+                countdownLabels.forEach(function(el) {
+                    el.textContent = '★';
+                });
+            }
+        }
+        
+        function fireConfetti(count) {
+            const colors = ['#ff6b8b', '#6a11cb', '#ffcc00', '#20B2AA', '#fd79a8', '#ffb347', '#a29bfe'];
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() < 0.5 ? '50%' : '2px';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+                document.body.appendChild(confetti);
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: 'translateY(' + (window.innerHeight + 50) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)', opacity: 0 }
+                ], { duration: Math.random() * 2500 + 2000, easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)' });
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        function startSparkles() {
+            const container = document.getElementById('sparkles');
+            const count = 28;
+            for (let i = 0; i < count; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.bottom = '-10px';
+                s.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                s.style.animationDelay = (Math.random() * 6) + 's';
+                s.style.width = s.style.height = (Math.random() * 4 + 3) + 'px';
+                container.appendChild(s);
+            }
+        }
+        
         // ============ BIRTHDAY WISH BUTTON ============
         document.getElementById("wishButton").addEventListener("click", function(e) {
             e.preventDefault();
             
             alert("🎂 Happy Birthday, Md! ❤️\n\nA year ago today, I asked you a question on this very website, and you made me the happiest guy in the world by saying yes.\n\nToday is about celebrating you... the person who makes every ordinary day feel like magic. I hope this year brings you as much joy as you bring to me.\n\nI wuvv u ❤️");
             
-            const colors = ['#ff6b8b', '#6a11cb', '#ffcc00', '#20B2AA', '#fd79a8'];
-            for (let i = 0; i < 100; i++) {
-                const confetti = document.createElement('div');
-                confetti.style.position = 'fixed';
-                confetti.style.width = '10px';
-                confetti.style.height = '10px';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.borderRadius = '50%';
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.top = '-10px';
-                confetti.style.zIndex = '9999';
-                confetti.style.pointerEvents = 'none';
-                document.body.appendChild(confetti);
-                const animation = confetti.animate([
-                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
-                    { transform: 'translateY(' + window.innerHeight + 'px) rotate(' + Math.random() * 360 + 'deg)', opacity: 0 }
-                ], { duration: Math.random() * 3000 + 2000, easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)' });
-                animation.onfinish = () => confetti.remove();
-            }
+            fireConfetti(100);
         });
 
         // ============ DAY 1 ENVELOPE ANIMATION ============
@@ -1059,6 +1075,14 @@
                 }, 500);
             }
         });
+
+        // ============ INIT ============
+        buildAdventGrid();
+        updateProgress();
+        updateTheme();
+        setInterval(function() { buildAdventGrid(); updateProgress(); updateTheme(); }, 60000);
+        // Check every 5s for the midnight switch
+        setInterval(updateTheme, 5000);
     </script>
 </body>
 </html>
